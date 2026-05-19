@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خطوبة محمد ومروة 💍</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Amiri:ital,wght@0,400;0,700;1,400&family=El+Messiri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --navy:#1a2744;
+  --navy-mid:#243660;
+  --rose:#c9637a;
+  --rose-mid:#e08097;
+  --rose-light:#f2c4ce;
+  --rose-pale:#fdf0f3;
+  --gold:#c9a84c;
+  --gold-light:#e8d49e;
+  --gold-pale:#fdf8ee;
+  --cream:#fdfaf4;
+  --text-dark:#1a1a2e;
+  --text-mid:#5a4a5a;
+  --blush:#f7e8ec;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--cream);
+  font-family:'El Messiri',sans-serif;
+  color:var(--text-dark);
+  overflow-x:hidden;
+}
+
+/* PETALS */
+.petals-canvas{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden}
+.petal{position:absolute;top:-60px;animation:petalFall linear infinite;user-select:none}
+@keyframes petalFall{
+  0%  {transform:translateY(0) rotate(0deg) translateX(0);opacity:.75}
+  50% {transform:translateY(50vh) rotate(180deg) translateX(25px)}
+  100%{transform:translateY(110vh) rotate(360deg) translateX(-15px);opacity:0}
+}
+
+/* MUSIC PLAYER */
+.music-bar{
+  position:fixed;bottom:22px;left:22px;z-index:1000;
+  display:flex;align-items:center;gap:12px;
+  background:rgba(20,15,40,0.93);
+  backdrop-filter:blur(14px);
+  border:1px solid rgba(201,168,76,.35);
+  border-radius:60px;padding:10px 20px 10px 10px;
+  box-shadow:0 8px 32px rgba(0,0,0,.3);
+  cursor:pointer;transition:transform .2s,box-shadow .2s;
+}
+.music-bar:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.music-btn{
+  width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(135deg,var(--rose),var(--gold));
+  border:none;cursor:pointer;font-size:17px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:opacity .2s;color:#fff;
+}
+.music-btn:hover{opacity:.85}
+.music-info{display:flex;flex-direction:column;gap:2px}
+.music-title{font-size:13px;color:var(--gold-light);font-family:'Amiri',serif;white-space:nowrap}
+.music-artist{font-size:11px;color:rgba(255,255,255,.4);white-space:nowrap}
+.wave{display:flex;align-items:center;gap:3px;height:20px}
+.wave span{display:block;width:3px;border-radius:3px;background:var(--rose-light);animation:wv .8s ease-in-out infinite}
+.wave span:nth-child(2){animation-delay:.12s}
+.wave span:nth-child(3){animation-delay:.24s}
+.wave span:nth-child(4){animation-delay:.36s}
+@keyframes wv{0%,100%{height:5px}50%{height:18px}}
+.wave.off span{animation-play-state:paused;height:5px}
+
+/* HERO */
+.hero{position:relative;width:100%;height:100vh;min-height:600px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero-ov{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to bottom,rgba(26,10,35,.55) 0%,rgba(100,30,55,.2) 45%,rgba(20,10,40,.78) 100%)
+}
+.hero-content{position:relative;z-index:2;text-align:center;padding:2rem;animation:fadeUp 1.4s ease both}
+.hero-tag{display:inline-block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(13px,2vw,17px);color:var(--rose-light);letter-spacing:5px;text-transform:uppercase;margin-bottom:1rem}
+.hero-rings{font-size:clamp(28px,5vw,50px);margin-bottom:.8rem;display:block;animation:floatY 3s ease-in-out infinite}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero-names{font-family:'Playfair Display',serif;font-size:clamp(54px,11vw,118px);color:#fff;line-height:1;font-weight:700;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.hero-names .amp{display:block;font-style:italic;font-size:.48em;color:var(--gold-light);line-height:1.4}
+.hero-sub{font-family:'Amiri',serif;font-size:clamp(16px,2.8vw,22px);color:rgba(255,255,255,.82);margin-top:1.1rem;font-style:italic}
+.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.5);font-size:11px;letter-spacing:2px;animation:bounce 2s infinite}
+.scroll-hint::after{content:'';display:block;width:1px;height:38px;background:rgba(255,255,255,.35)}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* ORNAMENT */
+.orn{display:flex;align-items:center;justify-content:center;gap:1rem;margin:2.5rem auto;max-width:360px}
+.orn-l{flex:1;height:1px;background:linear-gradient(to right,transparent,var(--rose),transparent)}
+.orn-c{color:var(--rose);font-size:20px}
+
+/* SECTIONS */
+section{padding:5rem 2rem;max-width:920px;margin:0 auto}
+.sec-lbl{font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:5px;text-transform:uppercase;color:var(--rose);text-align:center;margin-bottom:1rem}
+.sec-ttl{font-family:'Playfair Display',serif;font-size:clamp(26px,5vw,46px);text-align:center;color:var(--navy);margin-bottom:1.4rem;line-height:1.2}
+.sec-body{font-family:'Amiri',serif;font-size:clamp(17px,2.5vw,21px);line-height:1.9;color:var(--text-mid);text-align:center;max-width:680px;margin:0 auto}
+
+/* INVITE CARD */
+.invite-card{
+  background:linear-gradient(150deg,#1a1535 0%,#0d1b35 60%,#1a0a22 100%);
+  border-radius:28px;padding:4rem 3rem;
+  text-align:center;position:relative;overflow:hidden;
+  margin:0 auto;max-width:620px;
+  box-shadow:0 30px 90px rgba(26,10,68,.35);
+}
+.invite-card::before{content:'';position:absolute;inset:14px;border:1px solid rgba(201,168,76,.22);border-radius:18px;pointer-events:none}
+.card-deco{position:absolute;font-size:100px;opacity:.04;pointer-events:none;line-height:1}
+.card-deco.tl{top:-10px;right:-10px}
+.card-deco.br{bottom:-10px;left:-10px}
+.inv-hdr{font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.inv-couple{font-family:'Playfair Display',serif;font-size:clamp(36px,7vw,68px);color:#fff;line-height:1.05;margin:.8rem 0}
+.inv-couple .amp{display:block;font-style:italic;font-size:.42em;color:var(--gold-light);margin:.25em 0}
+.inv-line{width:60px;height:1px;background:var(--gold);margin:1.5rem auto;opacity:.5}
+.inv-verse{font-family:'Amiri',serif;font-size:clamp(15px,2.5vw,18px);color:rgba(255,255,255,.6);font-style:italic;line-height:1.9;margin-bottom:2rem}
+.details-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.2rem;margin-top:2.4rem}
+.d-box{background:rgba(255,255,255,.055);border:1px solid rgba(201,168,76,.17);border-radius:16px;padding:1.4rem 1rem;text-align:center;transition:background .2s}
+.d-box:hover{background:rgba(255,255,255,.09)}
+.d-icon{font-size:26px;margin-bottom:.5rem;display:block}
+.d-lbl{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+.d-val{font-family:'Playfair Display',serif;font-size:clamp(17px,3vw,22px);color:#fff;font-weight:700}
+.d-sub{font-size:13px;color:rgba(255,255,255,.5);margin-top:3px}
+
+/* COUNTDOWN */
+.cd-wrap{
+  background:linear-gradient(135deg,var(--blush) 0%,var(--gold-pale) 100%);
+  border-radius:28px;padding:3.5rem 2rem;text-align:center;
+  border:1px solid rgba(201,100,122,.15);
+  margin:0 auto;max-width:740px;
+  position:relative;overflow:hidden;
+}
+.cd-wrap::before{content:'💍';position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:80px;opacity:.05;pointer-events:none}
+.cd-title{font-family:'Amiri',serif;font-size:clamp(18px,3vw,24px);color:var(--navy);margin-bottom:.3rem;font-style:italic}
+.cd-grid{display:flex;justify-content:center;gap:clamp(1rem,4vw,3rem);margin-top:2rem;flex-wrap:wrap}
+.cd-block{text-align:center;min-width:80px}
+.cd-num{font-family:'Playfair Display',serif;font-size:clamp(46px,9vw,80px);font-weight:700;color:var(--navy);line-height:1;display:block}
+.cd-lbl{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--rose);margin-top:.5rem}
+.cd-sep{font-family:'Playfair Display',serif;font-size:54px;color:var(--rose);opacity:.3;align-self:flex-start;margin-top:8px;line-height:1}
+
+/* LOCATION */
+.loc-card{background:#fff;border-radius:28px;overflow:hidden;border:1px solid rgba(201,100,122,.12);box-shadow:0 10px 40px rgba(0,0,0,.07);max-width:740px;margin:0 auto}
+.loc-map{width:100%;height:280px;background:linear-gradient(135deg,var(--navy) 0%,#2d1535 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem}
+.loc-icon{font-size:50px}
+.loc-name-map{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold-light);font-style:italic}
+.loc-addr-map{font-size:13px;color:rgba(255,255,255,.5);letter-spacing:2px}
+.loc-info{padding:2rem;text-align:center}
+.loc-name{font-family:'Playfair Display',serif;font-size:clamp(22px,4vw,32px);color:var(--navy);margin-bottom:.5rem}
+.loc-desc{font-family:'Amiri',serif;font-size:17px;color:var(--text-mid);line-height:1.8}
+.loc-btn{display:inline-flex;align-items:center;gap:8px;margin-top:1.4rem;padding:.75rem 2.2rem;background:var(--navy);color:#fff;border-radius:50px;font-family:'El Messiri',sans-serif;font-size:15px;text-decoration:none;transition:all .2s;box-shadow:0 4px 16px rgba(26,39,68,.2)}
+.loc-btn:hover{background:var(--rose);transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,99,122,.3)}
+
+/* WHATSAPP */
+.wa-wrap{
+  background:linear-gradient(150deg,#0d1b35 0%,#1a0a22 100%);
+  border-radius:28px;padding:3.5rem 2.5rem;
+  max-width:680px;margin:0 auto;text-align:center;
+  position:relative;overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,.22);
+}
+.wa-wrap::after{content:'💌';position:absolute;bottom:-20px;left:-10px;font-size:110px;opacity:.05;pointer-events:none}
+.wa-ttl{font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,38px);color:#fff;margin-bottom:.5rem}
+.wa-sub-txt{font-family:'Amiri',serif;font-size:17px;color:rgba(255,255,255,.55);font-style:italic;margin-bottom:2rem;line-height:1.8}
+.wa-form{display:flex;flex-direction:column;gap:14px;text-align:right}
+.wa-inp,.wa-ta{
+  width:100%;background:rgba(255,255,255,.07);
+  border:1px solid rgba(201,168,76,.25);border-radius:14px;
+  padding:14px 18px;font-family:'El Messiri',sans-serif;font-size:15px;
+  color:#fff;outline:none;transition:border .2s,background .2s;direction:rtl;
+}
+.wa-inp::placeholder,.wa-ta::placeholder{color:rgba(255,255,255,.28)}
+.wa-inp:focus,.wa-ta:focus{border-color:rgba(201,168,76,.6);background:rgba(255,255,255,.10)}
+.wa-ta{resize:vertical;min-height:120px;line-height:1.7}
+.wa-btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  background:#25D366;color:#fff;
+  font-family:'El Messiri',sans-serif;font-size:17px;font-weight:600;
+  padding:1rem 2rem;border-radius:50px;border:none;cursor:pointer;
+  transition:all .2s;box-shadow:0 6px 20px rgba(37,211,102,.35);margin-top:4px;
+}
+.wa-btn:hover{background:#1fb855;transform:translateY(-2px);box-shadow:0 10px 28px rgba(37,211,102,.45)}
+.wa-btn:active{transform:scale(.98)}
+.wa-btn svg{width:22px;height:22px;fill:#fff;flex-shrink:0}
+.wa-success{display:none;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.3);border-radius:14px;padding:1.2rem;color:#25D366;font-family:'Amiri',serif;font-size:18px;margin-top:1rem;font-style:italic}
+
+/* FOOTER */
+footer{background:var(--navy);color:rgba(255,255,255,.45);text-align:center;padding:4rem 2rem 3rem;font-family:'Amiri',serif;font-size:16px;line-height:2.3;margin-top:4rem}
+.ft-names{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,46px);color:var(--gold-light);font-style:italic;display:block;margin-bottom:.3rem}
+.ft-hearts{font-size:28px;display:block;margin-bottom:.8rem}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.fade-in{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.fade-in.visible{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  section{padding:3rem 1.2rem}
+  .invite-card{padding:2.5rem 1.4rem}
+  .invite-card::before{inset:8px}
+  .cd-sep{display:none}
+  .details-grid{grid-template-columns:1fr 1fr}
+  .music-bar{left:12px;bottom:12px;padding:8px 14px 8px 10px}
+  .music-info,.wave{display:none}
+  .wa-wrap{padding:2.5rem 1.4rem}
+}
+</style>
+</head>
+<body>
+
+<!-- PETALS -->
+<div class="petals-canvas" id="petals"></div>
+
+<!-- MUSIC PLAYER -->
+<div class="music-bar" onclick="toggleMusic()" title="تشغيل / إيقاف الموسيقى">
+  <button class="music-btn" aria-label="موسيقى"><span id="playIcon">▶</span></button>
+  <div class="music-info">
+    <div class="music-title">موسيقى الخطوبة 🎶</div>
+    <div class="music-artist">محمد &amp; مروة — 2026</div>
+  </div>
+  <div class="wave off" id="musicWave">
+    <span></span><span></span><span></span><span></span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <video autoplay muted loop playsinline>
+    <source src="A_love_story_in_every_detail____Mohamed___Mariam___An_elegant_wedding_invitation_website_desig.mp4" type="video/mp4">
+  </video>
+  <div class="hero-ov"></div>
+  <div class="hero-content">
+    <span class="hero-rings">💍 🌸 💍</span>
+    <div class="hero-tag">✦ دعوة خطوبة ✦</div>
+    <div class="hero-names">
+      محمد
+      <span class="amp">&amp;</span>
+      مروة
+    </div>
+    <div class="hero-sub">ما بدأ بـ«مرحبا» بسيطة … أصبح قصة حب تستحق الاحتفال</div>
+  </div>
+  <div class="scroll-hint">اكتشف</div>
+</div>
+
+<!-- INTRO -->
+<section class="fade-in" style="padding-bottom:2rem">
+  <div class="sec-lbl">✦ better together ✦</div>
+  <h2 class="sec-ttl">معاً نبدأ الفصل الأجمل 🌹</h2>
+  <p class="sec-body">بقلوب مليئة بالبهجة والحب اللانهائي،<br>يسعدنا أن ندعوكم للاحتفال بهذه اللحظة السعيدة</p>
+  <div class="orn"><div class="orn-l"></div><div class="orn-c">💍</div><div class="orn-l"></div></div>
+</section>
+
+<!-- INVITE CARD -->
+<section class="fade-in" style="padding-top:1rem">
+  <div class="invite-card">
+    <div class="card-deco tl">🌸</div>
+    <div class="card-deco br">💍</div>
+    <div style="font-size:34px;margin-bottom:.9rem">🌸 🤍 🌸</div>
+    <div class="inv-hdr">✦ أنتم مدعوون إلى خطوبة ✦</div>
+    <div class="inv-couple">
+      محمد<span class="amp">&amp;</span>مروة
+    </div>
+    <div class="inv-line"></div>
+    <div class="inv-verse">
+      "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجاً<br>
+      لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً"
+    </div>
+    <div class="details-grid">
+      <div class="d-box"><span class="d-icon">📅</span><div class="d-lbl">التاريخ</div><div class="d-val">22 مايو</div><div class="d-sub">الجمعة — 2026</div></div>
+      <div class="d-box"><span class="d-icon">🕖</span><div class="d-lbl">الموعد</div><div class="d-val">7:00 م</div><div class="d-sub">في تمام السابعة</div></div>
+      <div class="d-box"><span class="d-icon">🎟️</span><div class="d-lbl">رسوم الحضور</div><div class="d-val">500 ج.م</div><div class="d-sub">للفرد الواحد</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section class="fade-in">
+  <div class="cd-wrap">
+    <div class="sec-lbl">⏳ العد التنازلي</div>
+    <div class="cd-title">لم يتبق على اليوم الكبير إلا …</div>
+    <div class="cd-grid">
+      <div class="cd-block"><span class="cd-num" id="cd-days">--</span><div class="cd-lbl">يوم</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-block"><span class="cd-num" id="cd-hours">--</span><div class="cd-lbl">ساعة</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-block"><span class="cd-num" id="cd-mins">--</span><div class="cd-lbl">دقيقة</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-block"><span class="cd-num" id="cd-secs">--</span><div class="cd-lbl">ثانية</div></div>
+    </div>
+    <div style="margin-top:1.5rem;font-family:'Amiri',serif;font-size:17px;color:var(--text-mid);font-style:italic">
+      الجمعة 22 مايو 2026 — الساعة 7:00 مساءً ✨
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="fade-in">
+  <div class="sec-lbl">📍 مكان الاحتفال</div>
+  <h2 class="sec-ttl">أين نلتقي؟</h2>
+  <div class="loc-card">
+    <div class="loc-map">
+      <div class="loc-icon">📍</div>
+      <div class="loc-name-map">Glera Rooftop</div>
+      <div class="loc-addr-map">63 شارع الحجاز — النزهة — القاهرة</div>
+    </div>
+    <div class="loc-info">
+      <div class="loc-name">Glera Rooftop 🌟</div>
+      <p class="loc-desc">63 شارع الحجاز، النزهة، القاهرة<br>الجمعة 22 مايو 2026 — الساعة 7:00 مساءً</p>
+      <a href="https://www.google.com/maps?q=Glera+Rooftop,+63+El+Hegaz+St,+El-Nozha,+El+Nozha,+Cairo+Governorate+4470105&ftid=0x145815002764e587:0xd7abfb107c59ffa7" target="_blank" class="loc-btn">🗺️ الذهاب إلى الموقع</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHATSAPP WISHES -->
+<section class="fade-in">
+  <div class="sec-lbl">💌 أرسل تهنئتك</div>
+  <h2 class="sec-ttl">شاركنا فرحتك 🎊</h2>
+  <div class="wa-wrap">
+    <div class="wa-ttl">ابعت تهنئتك للعروسين 💍</div>
+    <div class="wa-sub-txt">اكتب اسمك ورسالتك … وهتوصلهم على الواتساب مباشرة 💚</div>
+    <div class="wa-form">
+      <input type="text" class="wa-inp" id="wa-name" placeholder="✍️ اسمك هنا …" maxlength="60">
+      <textarea class="wa-ta" id="wa-msg" placeholder="💬 رسالتك للعروسين … كل الكلام المعبر اتكلم!" maxlength="500"></textarea>
+      <button class="wa-btn" onclick="sendWA()">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.139.562 4.144 1.541 5.878L0 24l6.31-1.51A11.935 11.935 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.9 0-3.68-.508-5.21-1.394l-.374-.221-3.744.897.941-3.641-.243-.386A9.943 9.943 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        ابعت على واتساب
+      </button>
+      <div class="wa-success" id="wa-ok">✅ تم فتح واتساب — شكراً على تهنئتك الجميلة! 🌸</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="ft-hearts">🌸 💍 🌸</span>
+  <span class="ft-names">محمد &amp; مروة</span>
+  22 مايو 2026 &nbsp;✦&nbsp; 7:00 مساءً<br>
+  Glera Rooftop — النزهة، القاهرة<br>
+  <span style="font-size:13px;opacity:.38;margin-top:.8rem;display:block">مع أطيب التمنيات بحياة مليئة بالحب والسعادة 💍</span>
+</footer>
+
+<script>
+/* ------- PETALS ------- */
+const petalsEl = document.getElementById('petals');
+const sym = ['🌸','🌺','🌹','🌷','💮','🍃','✿','❀'];
+function mkPetal(){
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.textContent = sym[Math.floor(Math.random()*sym.length)];
+  p.style.cssText = `left:${Math.random()*100}vw;font-size:${12+Math.random()*18}px;opacity:${.35+Math.random()*.45};animation-duration:${7+Math.random()*8}s;animation-delay:${Math.random()*3}s`;
+  petalsEl.appendChild(p);
+  setTimeout(()=>p.remove(),(15+Math.random()*8)*1000);
+}
+setInterval(mkPetal, 650);
+for(let i=0;i<10;i++) setTimeout(mkPetal, i*200);
+
+/* ------- MUSIC ------- */
+let playing = true;
+const audio = new Audio('ssstik_io_1779223543392.mp3');
+audio.loop = true;
+audio.volume = 1.00;
+
+function toggleMusic(e){
+  if(e) e.stopPropagation();
+  if(!playing){
+    audio.play();
+  } else {
+    audio.pause();
+  }
+  playing = !playing;
+  document.getElementById('playIcon').textContent = playing ? '⏸' : '▶';
+  document.getElementById('musicWave').classList.toggle('off', !playing);
+}
+
+document.querySelector('.music-bar').addEventListener('click', toggleMusic);
+
+/* ------- COUNTDOWN ------- */
+function tick(){
+  const diff = new Date('2026-05-22T19:00:00') - new Date();
+  if(diff<=0){
+    ['cd-days','cd-hours','cd-mins','cd-secs'].forEach((id,i)=>
+      document.getElementById(id).textContent=['🎉','🎊','💍','✨'][i]);
+    return;
+  }
+  const d=Math.floor(diff/86400000);
+  const h=Math.floor(diff%86400000/3600000);
+  const m=Math.floor(diff%3600000/60000);
+  const s=Math.floor(diff%60000/1000);
+  document.getElementById('cd-days').textContent  = String(d).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-mins').textContent  = String(m).padStart(2,'0');
+  document.getElementById('cd-secs').textContent  = String(s).padStart(2,'0');
+}
+tick(); setInterval(tick,1000);
+
+/* ------- WHATSAPP ------- */
+function sendWA(){
+  const name = document.getElementById('wa-name').value.trim();
+  const msg  = document.getElementById('wa-msg').value.trim();
+  if(!name){ alert('من فضلك اكتب اسمك أولاً 😊'); return; }
+  if(!msg){  alert('من فضلك اكتب رسالتك 💌'); return; }
+  // ← غيّر الرقم ده لرقم الواتساب بتاع العريس أو العروسة (مع كود الدولة بدون +)
+  const phone = '201001234567';
+  const text = `💍 تهنئة خطوبة 💍\n\nمن: ${name}\n\n${msg}\n\n🌸 ألف مبروك يا محمد ومروة! 🌸\n✨ 22 مايو 2026 ✨`;
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`,'_blank');
+  document.getElementById('wa-ok').style.display = 'block';
+  document.getElementById('wa-name').value = '';
+  document.getElementById('wa-msg').value  = '';
+}
+
+/* ------- FADE-IN ------- */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+},{threshold:.12});
+document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
